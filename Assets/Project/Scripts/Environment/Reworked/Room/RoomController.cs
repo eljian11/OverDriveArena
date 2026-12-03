@@ -101,9 +101,4 @@ namespace Project.Scripts.Environment.Reworked.Room
             this.gridManager.IsEditMode(false);
         }
     }
-
-    public interface IRoomController
-    {
-        void BeginPlacement(RoomItemData roomItemData);
-    }
 }

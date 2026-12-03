@@ -22,24 +22,24 @@ namespace Project.Scripts.Environment.Reworked.Room
 
         public void Initialize(GameObject ghostPrefabInstance)
         {
-            _ghostMaterials.Clear();
+            this._ghostMaterials.Clear();
 
             if (ghostPrefabInstance == null) return;
 
             var renderers = ghostPrefabInstance.GetComponentsInChildren<Renderer>(true);
-            for (var r = 0; r < renderers.Length; r++)
+            
+            foreach (var rend in renderers)
             {
-                var rend = renderers[r];
                 if (rend == null) continue;
 
                 var materials = rend.materials;
-                for (var m = 0; m < materials.Length; m++)
+                
+                foreach (var mat in materials)
                 {
-                    var mat = materials[m];
                     if (mat == null) continue;
 
                     MakeTransparent(mat);
-                    _ghostMaterials.Add(mat);
+                    this._ghostMaterials.Add(mat);
                 }
             }
         }

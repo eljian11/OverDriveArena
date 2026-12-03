@@ -6,7 +6,7 @@ namespace Project.Scripts.Environment.Reworked.Grid
 {
     public sealed class GridCreation : IGridCreation
     {
-        private Vector2Int _gridSize;
+        private readonly Vector2Int _gridSize;
 
         public GridCreation(Vector2Int gridSize)
         {

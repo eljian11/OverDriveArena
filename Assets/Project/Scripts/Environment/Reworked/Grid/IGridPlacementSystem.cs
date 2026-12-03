@@ -1,4 +1,3 @@
-// IGridPlacementSystem.cs
 using System.Collections.Generic;
 using Project.Scripts.Room.Reworked;
 using UnityEngine;

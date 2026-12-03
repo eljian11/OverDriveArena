@@ -1,14 +1,12 @@
 using System.Collections.Generic;
-using Project.Scripts.Environment.Reworked.Grid;
+using Project.Scripts.Room.Reworked;
 using UnityEngine;
 
-namespace Project.Scripts.Room.Reworked
+namespace Project.Scripts.Environment.Reworked.Grid.Empty_Implementation
 {
     public sealed class EmptyGridPlacementSystem : IGridPlacementSystem
     {
-        public void Initialize(ref Dictionary<Vector2Int, CellData> grid, float tileSize, Vector3 gridOrigin)
-        {
-        }
+        public void Initialize(ref Dictionary<Vector2Int, CellData> grid, float tileSize, Vector3 gridOrigin) { }
 
         public Vector2Int WorldToGridPosition(Vector3 worldPosition)
         {
@@ -25,12 +23,8 @@ namespace Project.Scripts.Room.Reworked
             return false;
         }
 
-        public void OccupyCell(Vector2Int cell, GameObject objectToOccupy)
-        {
-        }
+        public void OccupyCell(Vector2Int cell, GameObject objectToOccupy) { }
 
-        public void UpdateGrid()
-        {
-        }
+        public void UpdateGrid() { }
     }
 }

@@ -17,8 +17,10 @@ namespace Project.Scripts.Environment.Reworked.Grid
             this._meshFilter = meshFilter;
             this._tileSize = tileSize;
 
-            this._meshFilter.transform.position = gridOrigin;
-            this._meshFilter.transform.rotation = Quaternion.identity;
+            var transform = this._meshFilter.transform;
+            
+            transform.position = gridOrigin;
+            transform.rotation = Quaternion.identity;
 
             this._gridMesh = new Mesh();
             this._gridMesh.name = "GeneratedGridOverlayMesh";

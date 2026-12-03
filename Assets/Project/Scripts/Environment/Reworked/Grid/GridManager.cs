@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Project.Scripts.Environment.Reworked.Grid.Empty_Implementation;
 using Project.Scripts.Room.Reworked;
 using UnityEngine;
 
@@ -70,17 +71,14 @@ namespace Project.Scripts.Environment.Reworked.Grid
             var totalWidth = this._gridSize.x * this._tileSize;
             var totalDepth = this._gridSize.y * this._tileSize;
 
-            // 1. Origin marker at cell (0, 0)
             Gizmos.color = this._originColor;
             Gizmos.DrawSphere(origin, this._tileSize * 0.15f);
 
-            // 2. Translucent floor footprint
             var center = origin + new Vector3(totalWidth * 0.5f, 0.005f, totalDepth * 0.5f);
             var boundsSize = new Vector3(totalWidth, 0.01f, totalDepth);
             Gizmos.color = this._gridFillColor;
             Gizmos.DrawCube(center, boundsSize);
 
-            // 3. Individual cell grid lines
             Gizmos.color = this._gridLineColor;
             var yOffset = origin.y + 0.01f;
 
