@@ -11,13 +11,14 @@ namespace Project.Scripts.Environment.Reworked.Grid
         private Mesh _gridMesh;
         private Dictionary<Vector2Int, CellData> _currentGrid;
         private float _tileSize;
-        private Vector3 _gridOrigin;
 
         public void Initialize(ref Dictionary<Vector2Int, CellData> grid, float tileSize, Vector3 gridOrigin, MeshFilter meshFilter)
         {
             this._meshFilter = meshFilter;
             this._tileSize = tileSize;
-            this._gridOrigin = gridOrigin;
+
+            this._meshFilter.transform.position = gridOrigin;
+            this._meshFilter.transform.rotation = Quaternion.identity;
 
             this._gridMesh = new Mesh();
             this._gridMesh.name = "GeneratedGridOverlayMesh";
@@ -40,14 +41,13 @@ namespace Project.Scripts.Environment.Reworked.Grid
                 var cellPos = kvp.Key;
                 var cellData = kvp.Value;
 
-                var x = this._gridOrigin.x + (cellPos.x * this._tileSize);
-                var y = this._gridOrigin.y + 0.01f;
-                var z = this._gridOrigin.z + (cellPos.y * this._tileSize);
+                var x = cellPos.x * this._tileSize;
+                var z = cellPos.y * this._tileSize;
 
-                var p0 = new Vector3(x, y, z);
-                var p1 = new Vector3(x + this._tileSize, y, z);
-                var p2 = new Vector3(x + this._tileSize, y, z + this._tileSize);
-                var p3 = new Vector3(x, y, z + this._tileSize);
+                var p0 = new Vector3(x, 0.01f, z);
+                var p1 = new Vector3(x + this._tileSize, 0.01f, z);
+                var p2 = new Vector3(x + this._tileSize, 0.01f, z + this._tileSize);
+                var p3 = new Vector3(x, 0.01f, z + this._tileSize);
 
                 vertices.Add(p0);
                 vertices.Add(p1);
