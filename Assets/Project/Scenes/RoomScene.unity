@@ -409,7 +409,7 @@ MonoBehaviour:
   m_ChildAlignment: 1
   m_Spacing: 10
   m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
+  m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 0
@@ -452,7 +452,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -915,8 +915,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 138.21, y: 207.5}
-  m_SizeDelta: {x: 276.43, y: 415}
+  m_AnchoredPosition: {x: 108.829895, y: 242.5}
+  m_SizeDelta: {x: 217.6698, y: 415}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2052336361
 CanvasRenderer:
@@ -975,10 +975,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridManager
   _meshFilter: {fileID: 71034686}
-  _gridSize: {x: 10, y: 10}
+  _gridSize: {x: 15, y: 15}
   _tileSize: 1
   _useCustomOrigin: 0
   _customOrigin: {x: 0, y: 0, z: 0}
+  _showGizmos: 1
+  _originColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  _gridLineColor: {r: 0.2, g: 0.9, b: 0.4, a: 0.8}
+  _gridFillColor: {r: 0.2, g: 0.9, b: 0.4, a: 0.12}
 --- !u!4 &2080666440
 Transform:
   m_ObjectHideFlags: 0
@@ -988,7 +992,7 @@ Transform:
   m_GameObject: {fileID: 2080666438}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.4, y: 0, z: 1.71}
+  m_LocalPosition: {x: -7.41, y: 0, z: -7.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
