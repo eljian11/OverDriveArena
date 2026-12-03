@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 71034685}
   - component: {fileID: 71034686}
   m_Layer: 0
-  m_Name: MeshRenderer
+  m_Name: GridSpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -146,7 +146,7 @@ Transform:
   m_GameObject: {fileID: 71034683}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -1.25, y: 0, z: -1.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -975,6 +975,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridManager
   _meshFilter: {fileID: 71034686}
+  _gridSize: {x: 10, y: 10}
+  _tileSize: 1
+  _useCustomOrigin: 0
+  _customOrigin: {x: 0, y: 0, z: 0}
 --- !u!4 &2080666440
 Transform:
   m_ObjectHideFlags: 0
@@ -984,7 +988,7 @@ Transform:
   m_GameObject: {fileID: 2080666438}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -4.4, y: 0, z: 1.71}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1004,7 +1008,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Room.Reworked.ItemPlacementHandler
   _ghost:
-    _ghostMaterialTemplate: {fileID: 2100000, guid: 0f200950857644c93884bd29f3cd88e8, type: 2}
     _validColor: {r: 0.7, g: 1, b: 0.7, a: 0.4}
     _invalidColor: {r: 1, g: 0.6, b: 0.6, a: 0.4}
 --- !u!114 &2080666442

@@ -7,28 +7,31 @@ namespace Project.Scripts.Environment.Reworked.Grid
     public sealed class GridPlacementSystem : IGridPlacementSystem
     {
         private float _tileSize = 1f;
+        private Vector3 _gridOrigin = Vector3.zero;
         private Dictionary<Vector2Int, CellData> _grid = new();
 
-        public void Initialize(ref Dictionary<Vector2Int, CellData> grid, float tileSize)
+        public void Initialize(ref Dictionary<Vector2Int, CellData> grid, float tileSize, Vector3 gridOrigin)
         {
             this._grid = grid;
             this._tileSize = tileSize;
+            this._gridOrigin = gridOrigin;
         }
 
         public Vector2Int WorldToGridPosition(Vector3 worldPosition)
         {
-            var x = Mathf.FloorToInt(worldPosition.x / this._tileSize);
-            var z = Mathf.FloorToInt(worldPosition.z / this._tileSize);
+            var localPos = worldPosition - this._gridOrigin;
+            var x = Mathf.FloorToInt(localPos.x / this._tileSize);
+            var z = Mathf.FloorToInt(localPos.z / this._tileSize);
 
             return new Vector2Int(x, z);
         }
 
         public Vector3 CellToWorldPosition(Vector2Int cellPos)
         {
-            var x = cellPos.x * this._tileSize;
-            var z = cellPos.y * this._tileSize;
+            var x = this._gridOrigin.x + (cellPos.x * this._tileSize);
+            var z = this._gridOrigin.z + (cellPos.y * this._tileSize);
 
-            return new Vector3(x, 0f, z);
+            return new Vector3(x, this._gridOrigin.y, z);
         }
 
         public bool IsAreaAvailable(Vector2Int originCell, Vector2Int size)
@@ -73,7 +76,6 @@ namespace Project.Scripts.Environment.Reworked.Grid
 
         public void UpdateGrid()
         {
-            // Handle any dynamic grid updates if necessary
         }
     }
 }
