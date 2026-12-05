@@ -1,7 +1,9 @@
+using Project.Scripts.Environment.Garage.Grid;
 using Project.Scripts.Environment.Reworked.Grid;
+using Project.Scripts.Environment.Reworked.Room;
 using UnityEngine;
 
-namespace Project.Scripts.Environment.Reworked.Room 
+namespace Project.Scripts.Environment.Garage.Room 
 {
     public sealed class RoomController : MonoBehaviour, IRoomController
     {

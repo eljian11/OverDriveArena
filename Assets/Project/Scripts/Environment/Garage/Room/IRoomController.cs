@@ -1,4 +1,6 @@
-namespace Project.Scripts.Environment.Reworked.Room
+using Project.Scripts.Environment.Reworked.Room;
+
+namespace Project.Scripts.Environment.Garage.Room
 {
     public interface IRoomController
     {

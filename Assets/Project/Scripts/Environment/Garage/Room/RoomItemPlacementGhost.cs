@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Project.Scripts.Environment.Reworked.Room
+namespace Project.Scripts.Environment.Garage.Room
 {
     [Serializable]
     public sealed class ItemPlacementGhost
@@ -46,11 +46,11 @@ namespace Project.Scripts.Environment.Reworked.Room
 
         public void UpdateGhostState(bool isLegalPlacement)
         {
-            var targetColor = isLegalPlacement ? _validColor : _invalidColor;
+            var targetColor = isLegalPlacement ? this._validColor : this._invalidColor;
 
-            for (var i = 0; i < _ghostMaterials.Count; i++)
+            for (var i = 0; i < this._ghostMaterials.Count; i++)
             {
-                var mat = _ghostMaterials[i];
+                var mat = this._ghostMaterials[i];
                 if (mat == null) continue;
 
                 if (mat.HasProperty(BaseColorId))

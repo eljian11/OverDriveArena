@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Project.Scripts.Environment.Reworked.Room
+namespace Project.Scripts.Environment.Garage.Room
 {
     [CreateAssetMenu(fileName = "NewItemData", menuName = "Room/Item Data")]
     public class RoomItemData : ScriptableObject

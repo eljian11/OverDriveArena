@@ -1,4 +1,5 @@
 using System;
+using Project.Scripts.Environment.Garage.Room;
 using Project.Scripts.Environment.Reworked.Room;
 using TMPro;
 using UnityEngine;

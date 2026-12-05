@@ -1,3 +1,4 @@
+using Project.Scripts.Environment.Garage.Room;
 using Project.Scripts.Environment.Reworked.Room;
 using Project.Scripts.Environment.Reworked.Room.Item;
 using UnityEngine;
