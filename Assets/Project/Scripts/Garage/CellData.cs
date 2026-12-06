@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Project.Scripts.Environment.Garage
+namespace Project.Scripts.Garage
 {
     [Serializable]
     public sealed class CellData

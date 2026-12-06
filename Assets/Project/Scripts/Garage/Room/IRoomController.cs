@@ -1,4 +1,3 @@
-using Project.Scripts.Environment.Garage.Room;
 using Project.Scripts.Garage.Room.RoomItems;
 
 namespace Project.Scripts.Garage.Room
