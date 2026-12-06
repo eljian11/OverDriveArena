@@ -20,6 +20,7 @@ namespace Project.Scripts.Environment.Garage.Room
             if (this._currentRoomItemData != null && this._currentRoomItemData.prefab != null)
             {
                 this._activeItem = Instantiate(this._currentRoomItemData.prefab);
+                DisableColliders(this._activeItem);
                 this._ghost.Initialize(this._activeItem);
             }
         }
@@ -28,7 +29,6 @@ namespace Project.Scripts.Environment.Garage.Room
         {
             if (this._currentRoomItemData == null) return new Vector2Int(1, 1);
 
-            // Swap dimensions on 90-degree and 270-degree rotations
             if (this._rotationStep % 2 == 1)
             {
                 return new Vector2Int(this._currentRoomItemData.size.y, this._currentRoomItemData.size.x);
@@ -47,15 +47,18 @@ namespace Project.Scripts.Environment.Garage.Room
             this._rotationStep = (this._rotationStep + 1) % 4;
         }
 
-        public void UpdateGhostPositionAndColor(Vector3 bottomLeftWorldPos, bool isValid)
+        public void UpdateGhostPositionAndColor(Vector3 bottomLeftWorldPos, float tileSize, bool isValid)
         {
             if (this._activeItem == null || this._currentRoomItemData == null) return;
 
             Vector2Int currentSize = GetCurrentSize();
             Quaternion currentRot = GetCurrentRotation();
 
-            // Standard center offset based on grid size
-            Vector3 gridCenterOffset = new Vector3(currentSize.x * 0.5f, 0f, currentSize.y * 0.5f);
+            Vector3 gridCenterOffset = new Vector3(
+                currentSize.x * tileSize * 0.5f,
+                0f,
+                currentSize.y * tileSize * 0.5f
+            );
 
             this._activeItem.transform.position = bottomLeftWorldPos + gridCenterOffset;
             this._activeItem.transform.rotation = currentRot;
@@ -65,10 +68,21 @@ namespace Project.Scripts.Environment.Garage.Room
 
         public void CleanupGhost()
         {
+            this._ghost.CleanupMaterials();
+
             if (this._activeItem != null)
             {
                 Destroy(this._activeItem);
                 this._activeItem = null;
+            }
+        }
+
+        private static void DisableColliders(GameObject target)
+        {
+            var colliders = target.GetComponentsInChildren<Collider>(true);
+            for (var i = 0; i < colliders.Length; i++)
+            {
+                colliders[i].enabled = false;
             }
         }
     }

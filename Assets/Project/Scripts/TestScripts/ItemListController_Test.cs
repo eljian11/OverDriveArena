@@ -1,6 +1,5 @@
 using Project.Scripts.Environment.Garage.Room;
-using Project.Scripts.Environment.Reworked.Room;
-using Project.Scripts.Environment.Reworked.Room.Item;
+using Project.Scripts.Environment.Garage.Room.Item;
 using UnityEngine;
 
 namespace Project.Scripts.TestScripts

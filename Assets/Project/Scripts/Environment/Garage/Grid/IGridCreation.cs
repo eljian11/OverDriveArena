@@ -1,8 +1,7 @@
 using System.Collections.Generic;
-using Project.Scripts.Room.Reworked;
 using UnityEngine;
 
-namespace Project.Scripts.Environment.Reworked.Grid
+namespace Project.Scripts.Environment.Garage.Grid
 {
     public interface IGridCreation
     {

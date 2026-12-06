@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using Project.Scripts.Environment.Reworked.Grid;
-using Project.Scripts.Room.Reworked;
 using UnityEngine;
 
 namespace Project.Scripts.Environment.Garage.Grid
@@ -10,7 +8,8 @@ namespace Project.Scripts.Environment.Garage.Grid
         private float _tileSize = 1f;
         private Vector3 _gridOrigin = Vector3.zero;
         private Dictionary<Vector2Int, CellData> _grid = new();
-
+        public float TileSize => this._tileSize;
+        
         public void Initialize(ref Dictionary<Vector2Int, CellData> grid, float tileSize, Vector3 gridOrigin)
         {
             this._grid = grid;

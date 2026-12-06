@@ -1,6 +1,4 @@
 using Project.Scripts.Environment.Garage.Grid;
-using Project.Scripts.Environment.Reworked.Grid;
-using Project.Scripts.Environment.Reworked.Room;
 using UnityEngine;
 
 namespace Project.Scripts.Environment.Garage.Room 
@@ -51,16 +49,15 @@ namespace Project.Scripts.Environment.Garage.Room
 
             if (Physics.Raycast(ray, out var hit, 100f, this.floorLayer))
             {
+                var placementSystem = this.gridManager.GridPlacementSystem;
                 Vector2Int currentSize = this.placementHandler.GetCurrentSize();
                 Quaternion rotation = this.placementHandler.GetCurrentRotation();
 
-                Vector2Int originCell = this.gridManager.GridPlacementSystem.WorldToGridPosition(hit.point);
+                Vector2Int originCell = placementSystem.WorldToGridPosition(hit.point);
+                bool canPlace = placementSystem.IsAreaAvailable(originCell, currentSize);
+                Vector3 bottomLeftPos = placementSystem.CellToWorldPosition(originCell);
 
-                bool canPlace = this.gridManager.GridPlacementSystem.IsAreaAvailable(originCell, currentSize);
-                
-                Vector3 bottomLeftPos = this.gridManager.GridPlacementSystem.CellToWorldPosition(originCell);
-
-                this.placementHandler.UpdateGhostPositionAndColor(bottomLeftPos, canPlace);
+                this.placementHandler.UpdateGhostPositionAndColor(bottomLeftPos, placementSystem.TileSize, canPlace);
 
                 if (Input.GetMouseButtonDown(0) && canPlace)
                 {
@@ -76,9 +73,15 @@ namespace Project.Scripts.Environment.Garage.Room
 
         private void ConfirmPlacement(Vector2Int originCell, Vector2Int size, Quaternion rotation)
         {
-            var bottomLeftPos = this.gridManager.GridPlacementSystem.CellToWorldPosition(originCell);
+            var placementSystem = this.gridManager.GridPlacementSystem;
+            var bottomLeftPos = placementSystem.CellToWorldPosition(originCell);
+            float tileSize = placementSystem.TileSize;
     
-            Vector3 gridCenterOffset = new Vector3(size.x * 0.5f, 0f, size.y * 0.5f);
+            Vector3 gridCenterOffset = new Vector3(
+                size.x * tileSize * 0.5f,
+                0f,
+                size.y * tileSize * 0.5f
+            );
             Vector3 spawnPosition = bottomLeftPos + gridCenterOffset;
     
             GameObject permanentFurniture = Instantiate(this._activeRoomItemData.prefab, spawnPosition, rotation);
@@ -88,7 +91,7 @@ namespace Project.Scripts.Environment.Garage.Room
                 for (var z = 0; z < size.y; z++)
                 {
                     var targetCell = new Vector2Int(originCell.x + x, originCell.y + z);
-                    this.gridManager.GridPlacementSystem.OccupyCell(targetCell, permanentFurniture);
+                    placementSystem.OccupyCell(targetCell, permanentFurniture);
                 }
             }
     

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
 
 namespace Project.Scripts.Environment.Garage.Room
 {
@@ -22,7 +23,7 @@ namespace Project.Scripts.Environment.Garage.Room
 
         public void Initialize(GameObject ghostPrefabInstance)
         {
-            this._ghostMaterials.Clear();
+            CleanupMaterials();
 
             if (ghostPrefabInstance == null) return;
 
@@ -58,6 +59,19 @@ namespace Project.Scripts.Environment.Garage.Room
                 else if (mat.HasProperty(ColorId))
                     mat.SetColor(ColorId, targetColor);
             }
+        }
+
+        public void CleanupMaterials()
+        {
+            for (var i = 0; i < this._ghostMaterials.Count; i++)
+            {
+                if (this._ghostMaterials[i] != null)
+                {
+                    Object.Destroy(this._ghostMaterials[i]);
+                }
+            }
+
+            this._ghostMaterials.Clear();
         }
 
         private static void MakeTransparent(Material mat)
