@@ -1,4 +1,4 @@
-using Project.Scripts.Environment.Garage.Grid;
+using Project.Scripts.Garage.Grid;
 using Project.Scripts.Garage.Room.RoomItems;
 using UnityEngine;
 
@@ -48,8 +48,16 @@ namespace Project.Scripts.Garage.Room
 
             var ray = this._mainCamera.ScreenPointToRay(Input.mousePosition);
 
-            if (Physics.Raycast(ray, out var hit, 100f, this.floorLayer))
+            if (Physics.Raycast(ray, out var hit, 100f))
             {
+                bool hitFloor = ((1 << hit.collider.gameObject.layer) & this.floorLayer.value) != 0;
+
+                if (!hitFloor)
+                {
+                    this.placementHandler.UpdateGhostPositionAndColor(hit.point, this.gridManager.GridPlacementSystem.TileSize, false);
+                    return;
+                }
+
                 var placementSystem = this.gridManager.GridPlacementSystem;
                 Vector2Int currentSize = this.placementHandler.GetCurrentSize();
                 Quaternion rotation = this.placementHandler.GetCurrentRotation();

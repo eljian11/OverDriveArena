@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 71034685}
   - component: {fileID: 71034686}
   m_Layer: 0
-  m_Name: GridSpawnPoint
+  m_Name: Floor Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -146,11 +146,11 @@ Transform:
   m_GameObject: {fileID: 71034683}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.74, y: 0, z: -8.49}
+  m_LocalPosition: {x: -8.62, y: 0, z: -9.710001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1303044819}
+  m_Father: {fileID: 2080666440}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &71034685
 MeshRenderer:
@@ -383,6 +383,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 226670176}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &468135731
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 468135732}
+  m_Layer: 0
+  m_Name: '------------------------BOOT-SCENE------------------------------ '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &468135732
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468135731}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &661601113
 GameObject:
   m_ObjectHideFlags: 0
@@ -490,7 +521,7 @@ Transform:
   m_GameObject: {fileID: 661601113}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 2.4, y: 0, z: 0.3}
   m_LocalScale: {x: 4, y: 1, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -619,7 +650,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1223624273}
   m_Layer: 0
-  m_Name: ------------------------Manager------------------------------
+  m_Name: ------------------------MANAGERS------------------------------
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -653,7 +684,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1303044819}
   m_Layer: 0
-  m_Name: '------------------------Room---------------------------------- '
+  m_Name: '------------------------ROOM---------------------------------- '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -672,7 +703,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 71034684}
   - {fileID: 1027819685}
   - {fileID: 226670177}
   - {fileID: 661601117}
@@ -884,7 +914,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1909941581}
   m_Layer: 0
-  m_Name: ------------------------Misc------------------------------
+  m_Name: ------------------------MISC------------------------------
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1335,10 +1365,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridManager
   _meshFilter: {fileID: 71034686}
-  _gridSize: {x: 15, y: 15}
+  _gridSize: {x: 20, y: 20}
   _tileSize: 1
   _useCustomOrigin: 0
   _customOrigin: {x: 0, y: 0, z: 0}
+  _blockedLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  _blockedCheckHeight: 1
   _showGizmos: 1
   _originColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   _gridLineColor: {r: 0.2, g: 0.9, b: 0.4, a: 0.8}
@@ -1352,10 +1386,11 @@ Transform:
   m_GameObject: {fileID: 2080666438}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.49, y: 0, z: -7.44}
+  m_LocalPosition: {x: -9.38, y: 0, z: -9.99}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 71034684}
   m_Father: {fileID: 1223624273}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2080666441
@@ -1410,6 +1445,7 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 468135732}
   - {fileID: 1223624273}
   - {fileID: 1303044819}
   - {fileID: 1909941581}

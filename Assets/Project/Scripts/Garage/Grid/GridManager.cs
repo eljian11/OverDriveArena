@@ -1,10 +1,8 @@
 using System.Collections.Generic;
-using Project.Scripts.Garage;
-using Project.Scripts.Garage.Grid;
 using Project.Scripts.Garage.Grid.Empty_Implementation;
 using UnityEngine;
 
-namespace Project.Scripts.Environment.Garage.Grid
+namespace Project.Scripts.Garage.Grid
 {
     public sealed class GridManager : MonoBehaviour
     {
@@ -15,6 +13,10 @@ namespace Project.Scripts.Environment.Garage.Grid
         [Header("Grid Origin")]
         [SerializeField] private bool _useCustomOrigin = false;
         [SerializeField] private Vector3 _customOrigin = Vector3.zero;
+
+        [Header("Blocked Areas")]
+        [SerializeField] private LayerMask _blockedLayer;
+        [SerializeField] private float _blockedCheckHeight = 1f;
 
 #if UNITY_EDITOR
         [Header("Editor Gizmos")]
@@ -45,6 +47,7 @@ namespace Project.Scripts.Environment.Garage.Grid
             this._gridVisualizer = new GridVisualizer();
 
             var grids = CreateGrid();
+            MarkBlockedCells(grids, origin);
 
             this._gridPlacementSystem.Initialize(ref grids, this._tileSize, origin);
             this._gridVisualizer.Initialize(ref grids, this._tileSize, origin, this._meshFilter);
@@ -53,6 +56,36 @@ namespace Project.Scripts.Environment.Garage.Grid
         private Dictionary<Vector2Int, CellData> CreateGrid()
         {
             return this._gridCreation.CreateGrid();
+        }
+
+        private void MarkBlockedCells(Dictionary<Vector2Int, CellData> grid, Vector3 origin)
+        {
+            if (this._blockedLayer.value == 0)
+            {
+                return;
+            }
+
+            // 0.45f avoids false positives on adjacent edge-touching colliders
+            Vector3 halfExtents = new Vector3(
+                this._tileSize * 0.45f,
+                this._blockedCheckHeight,
+                this._tileSize * 0.45f
+            );
+
+            foreach (var kvp in grid)
+            {
+                Vector2Int cellPos = kvp.Key;
+                Vector3 cellCenter = origin + new Vector3(
+                    (cellPos.x + 0.5f) * this._tileSize,
+                    0f,
+                    (cellPos.y + 0.5f) * this._tileSize
+                );
+
+                if (Physics.CheckBox(cellCenter, halfExtents, Quaternion.identity, this._blockedLayer, QueryTriggerInteraction.Ignore))
+                {
+                    kvp.Value.IsOccupied = true;
+                }
+            }
         }
 
         public void IsEditMode(bool isEditMode)
