@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Project.Scripts.Environment.Garage.Room
+namespace Project.Scripts.Garage.Room.RoomItems
 {
     public sealed class RoomItemPlacementHandler : MonoBehaviour
     {

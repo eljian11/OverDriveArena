@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
-namespace Project.Scripts.Environment.Garage.Room
+namespace Project.Scripts.Garage.Room.RoomItems
 {
     [Serializable]
     public sealed class ItemPlacementGhost

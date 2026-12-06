@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Project.Scripts.Environment.Garage.Room.Item
+namespace Project.Scripts.Garage.Room.RoomItems
 {
     public class RoomItemRegistry : MonoBehaviour
     {
