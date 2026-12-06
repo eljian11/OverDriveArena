@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using Project.Scripts.Environment.Garage;
 using UnityEngine;
 
-namespace Project.Scripts.Environment.Garage.Grid
+namespace Project.Scripts.Garage.Grid
 {
     public interface IGridPlacementSystem
     {

@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using Project.Scripts.Environment.Garage;
+using Project.Scripts.Environment.Garage.Grid;
 using UnityEngine;
 
-namespace Project.Scripts.Environment.Garage.Grid
+namespace Project.Scripts.Garage.Grid
 {
     public sealed class GridCreation : IGridCreation
     {

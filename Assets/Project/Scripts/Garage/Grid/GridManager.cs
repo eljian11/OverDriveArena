@@ -1,5 +1,6 @@
 using System.Collections.Generic;
-using Project.Scripts.Environment.Garage.Grid.Empty_Implementation;
+using Project.Scripts.Garage.Grid;
+using Project.Scripts.Garage.Grid.Empty_Implementation;
 using UnityEngine;
 
 namespace Project.Scripts.Environment.Garage.Grid
