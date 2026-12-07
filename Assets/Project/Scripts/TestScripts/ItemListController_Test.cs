@@ -36,7 +36,7 @@ namespace Project.Scripts.TestScripts
                     this._roomController.BeginPlacement(selectedItem);
                 };
                 
-                Debug.Log($"Item Name: {item.itemName}, Size: {item.size}, Prefab: {item.prefab}");
+                Debug.Log($"Item Name: {item.itemName}, Size: {item.Size}, Prefab: {item.prefab}");
             }
         }
     }

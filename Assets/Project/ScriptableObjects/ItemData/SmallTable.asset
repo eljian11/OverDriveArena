@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44deeef1db2c4f5b8a4d580333804112, type: 3}
   m_Name: SmallTable
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Environment.Reworked.Room.RoomItemData
+  itemId: 4
   itemName: SmallTable
+  category: 0
   size: {x: 3, y: 1}
   prefab: {fileID: 80626958085385960, guid: bf2a9ec6b40c3423498d1779656f1f0e, type: 3}

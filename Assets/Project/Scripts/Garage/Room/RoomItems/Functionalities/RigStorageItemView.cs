@@ -13,6 +13,7 @@ namespace Project.Scripts.Garage.Room.RoomItems.Functionalities
         public static event Action<IReadOnlyList<string>> OnStorageOpened;
 
         public string InteractionPrompt => this._prompt;
+        public Transform InteractionTransform => this.transform.GetChild(0);
 
         public bool CanInteract() => true;
 

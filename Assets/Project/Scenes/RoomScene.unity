@@ -706,6 +706,7 @@ Transform:
   - {fileID: 1027819685}
   - {fileID: 226670177}
   - {fileID: 661601117}
+  - {fileID: 1835446753}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1352794978
@@ -903,6 +904,37 @@ Transform:
   m_Children:
   - {fileID: 1434465733}
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1835446752
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1835446753}
+  m_Layer: 0
+  m_Name: RoomItems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1835446753
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1835446752}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1303044819}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1909941580
 GameObject:
@@ -1441,6 +1473,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e166fdb3bae6648a4b64965be1858a0e, type: 2}
   - {fileID: 11400000, guid: 1cb8eb83b40c74ac99547a40f0e83bf9, type: 2}
   - {fileID: 11400000, guid: 3b7cbdff4dff64afda365b29e5557234, type: 2}
+  - {fileID: 11400000, guid: 4e7e150a387494f9b8b7bf00f1e7abdf, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

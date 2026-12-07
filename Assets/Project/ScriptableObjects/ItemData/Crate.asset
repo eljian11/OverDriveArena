@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44deeef1db2c4f5b8a4d580333804112, type: 3}
   m_Name: Crate
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Environment.Reworked.Room.RoomItemData
+  itemId: 1
   itemName: Crate
+  category: 0
   size: {x: 2, y: 2}
   prefab: {fileID: 5905297591938869527, guid: cc45fb23908504ce7b6eae0328b960c4, type: 3}

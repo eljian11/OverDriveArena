@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44deeef1db2c4f5b8a4d580333804112, type: 3}
   m_Name: Generator
   m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Environment.Reworked.Room.RoomItemData
+  itemId: 2
   itemName: Generator
+  category: 0
   size: {x: 2, y: 3}
   prefab: {fileID: 5345988659969904300, guid: eea3e886a33b84e35a3a08fc9edfba92, type: 3}

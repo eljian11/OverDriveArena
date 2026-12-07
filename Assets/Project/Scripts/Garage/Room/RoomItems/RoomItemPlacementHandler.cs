@@ -31,10 +31,10 @@ namespace Project.Scripts.Garage.Room.RoomItems
 
             if (this._rotationStep % 2 == 1)
             {
-                return new Vector2Int(this._currentRoomItemData.size.y, this._currentRoomItemData.size.x);
+                return new Vector2Int(this._currentRoomItemData.Size.y, this._currentRoomItemData.Size.x);
             }
 
-            return this._currentRoomItemData.size;
+            return this._currentRoomItemData.Size;
         }
         
         public Quaternion GetCurrentRotation()

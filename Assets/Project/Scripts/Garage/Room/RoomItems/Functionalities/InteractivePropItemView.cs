@@ -16,6 +16,7 @@ namespace Project.Scripts.Garage.Room.RoomItems.Functionalities
 
         public Transform UseAnchorPoint => this._useAnchorPoint != null ? this._useAnchorPoint : this.transform;
         public bool IsAvailableForPerson => !this._isOccupiedByPerson;
+        public Transform InteractionTransform => this.transform.GetChild(0);
         public string InteractionPrompt => this._prompt;
 
         public bool CanInteract()

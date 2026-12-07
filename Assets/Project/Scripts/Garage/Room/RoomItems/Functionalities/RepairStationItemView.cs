@@ -12,6 +12,7 @@ namespace Project.Scripts.Garage.Room.RoomItems.Functionalities
 
         public static event Action<float> OnRepairRequested;
 
+        public Transform InteractionTransform => this.transform.GetChild(0);
         public string InteractionPrompt => this._prompt;
 
         private void Update()
