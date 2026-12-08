@@ -2,8 +2,8 @@ Shader "Custom/URPInvertedHullOutline"
 {
     Properties
     {
-        [HDR] _OutlineColor ("Outline Color", Color) = (0.25, 0.85, 1.0, 1.0)
-        _OutlineWidth ("Outline Width (Pixels)", Range(0.0, 10.0)) = 3.0
+        [HDR] _OutlineColor ("Outline Color", Color) = (1.0, 0.9, 0.1, 1.0)
+        _OutlineWidth ("Outline Width", Range(0.0, 50.0)) = 8.0
     }
 
     SubShader
@@ -48,15 +48,19 @@ Shader "Custom/URPInvertedHullOutline"
             {
                 Varyings output;
 
+                // Blend radial direction (from object center) with normal so sharp box corners stay sealed
+                float3 radialDir = length(input.positionOS.xyz) > 0.0001
+                    ? normalize(input.positionOS.xyz)
+                    : input.normalOS;
+
+                float3 smoothDirOS = normalize(lerp(input.normalOS, radialDir, 0.75));
+
                 VertexPositionInputs posInputs = GetVertexPositionInputs(input.positionOS.xyz);
-                VertexNormalInputs normInputs = GetVertexNormalInputs(input.normalOS);
+                VertexNormalInputs normInputs = GetVertexNormalInputs(smoothDirOS);
 
-                // Project normal into clip space so outline width stays consistent in pixels
-                // across both Orthographic and Perspective cameras
                 float3 normalCS = TransformWorldToHClipDir(normInputs.normalWS);
-                float2 offset = normalize(normalCS.xy) * (_OutlineWidth * 0.001) * posInputs.positionCS.w;
+                float2 offset = normalize(normalCS.xy) * (_OutlineWidth * 0.005) * posInputs.positionCS.w;
 
-                // Adjust for screen aspect ratio so horizontal and vertical lines have equal thickness
                 float aspect = _ScreenParams.y / _ScreenParams.x;
                 offset.x *= aspect;
 
