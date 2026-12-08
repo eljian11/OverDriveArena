@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 28746602719662533}
   - component: {fileID: 533527929928562303}
   - component: {fileID: 7274559184357924011}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122,7 +122,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4188386559663654440}
   - component: {fileID: 1087681137259425299}
-  m_Layer: 0
+  - component: {fileID: -4562609404491726668}
+  - component: {fileID: -3263250235836842571}
+  - component: {fileID: -4917678396872659266}
+  m_Layer: 8
   m_Name: InventoryItems
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -164,3 +167,45 @@ MonoBehaviour:
   - 
   - 
   - 
+--- !u!114 &-4562609404491726668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4172179953137840986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1524baa62d3647b4a6a2dc9b64888b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Garage.Room.RoomItems.RoomItemView
+--- !u!114 &-3263250235836842571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4172179953137840986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1bfbc7dd6c2413bb4cface25e7547e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Garage.Room.RoomItems.RoomItemHighlighter
+  _outlineMaterial: {fileID: 2100000, guid: 14eb00b1170984c538e643aa08b69add, type: 2}
+--- !u!114 &-4917678396872659266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4172179953137840986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dbfc3982f77b432faa74d8c84628e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Scripts.Garage.Room.RoomInteractionHandler
+  _hoveredHighlighter: {fileID: -3263250235836842571}
+  _interactableLayer:
+    serializedVersion: 2
+    m_Bits: 384
+  _maxRayDistance: 100

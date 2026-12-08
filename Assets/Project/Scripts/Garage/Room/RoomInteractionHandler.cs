@@ -1,0 +1,77 @@
+using Project.Scripts.Garage.Room.RoomItems;
+using UnityEngine;
+
+namespace Project.Scripts.Garage.Room
+{
+    public sealed class RoomInteractionHandler : MonoBehaviour
+    {
+        private RoomController RoomController => RoomController.Instance;
+        [SerializeField]private RoomItemHighlighter _hoveredHighlighter;
+        
+        private IInteractableRoomItem _hoveredInteractable;
+
+        [SerializeField] private LayerMask _interactableLayer;
+        [SerializeField] private float _maxRayDistance = 100f;
+
+        private Camera _mainCamera;
+        private RoomItemView _hoveredItem;
+
+        private void Awake()
+        {
+            this._mainCamera = Camera.main;
+        }
+
+        private void Update()
+        {
+            // Do not highlight or interact while placing new furniture
+            if (this.RoomController != null && this.RoomController.IsPlacing)
+            {
+                ClearHover();
+                return;
+            }
+
+            UpdateHover();
+
+            if (this._hoveredItem != null && Input.GetMouseButtonDown(0))
+            {
+                this._hoveredItem.TryInteract();
+            }
+        }
+
+        private void UpdateHover()
+        {
+            var ray = this._mainCamera.ScreenPointToRay(Input.mousePosition);
+
+            if (Physics.Raycast(ray, out var hit, this._maxRayDistance, this._interactableLayer))
+            {
+                var itemView = hit.collider.GetComponentInParent<RoomItemView>();
+
+                if (itemView != null)
+                {
+                    if (itemView != this._hoveredItem)
+                    {
+                        ClearHover();
+                        this._hoveredItem = itemView;
+                        this._hoveredHighlighter = itemView.GetComponent<RoomItemHighlighter>();
+                        this._hoveredHighlighter.SetHighlighted(true);
+                    }
+
+                    return;
+                }
+            }
+
+            ClearHover();
+        }
+
+        private void ClearHover()
+        {
+            if (this._hoveredHighlighter != null)
+            {
+                this._hoveredHighlighter.SetHighlighted(false);
+                this._hoveredHighlighter = null;
+            }
+
+            this._hoveredItem = null;
+        }
+    }
+}

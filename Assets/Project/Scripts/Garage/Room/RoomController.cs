@@ -6,19 +6,22 @@ namespace Project.Scripts.Garage.Room
 {
     public sealed class RoomController : MonoBehaviour, IRoomController
     {
+        public static RoomController Instance { get; private set; }
+        
         [Header("References")] 
         [SerializeField] private GridManager gridManager;
         [SerializeField] private RoomItemPlacementHandler placementHandler;
         [SerializeField] private LayerMask floorLayer;
 
         private RoomItemData _activeRoomItemData;
-        private bool _isPlacing = false;
+        public bool IsPlacing = false;
         
         private Camera _mainCamera;
 
         private void Awake()
         {
             this._mainCamera = Camera.main;
+            Instance = this;
         }
 
         public void BeginPlacement(RoomItemData roomItemData)
@@ -29,14 +32,14 @@ namespace Project.Scripts.Garage.Room
             }
 
             this._activeRoomItemData = roomItemData;
-            this._isPlacing = true;
+            this.IsPlacing = true;
             this.gridManager.IsEditMode(true);
             this.placementHandler.Initialize(roomItemData);
         }
 
         private void Update()
         {
-            if (!this._isPlacing)
+            if (!this.IsPlacing)
             {
                 return;
             }
@@ -110,7 +113,7 @@ namespace Project.Scripts.Garage.Room
 
         private void CancelPlacement()
         {
-            this._isPlacing = false;
+            this.IsPlacing = false;
             this.placementHandler.CleanupGhost();
             this.gridManager.IsEditMode(false);
         }
