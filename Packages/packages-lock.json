@@ -1,5 +1,14 @@
 {
   "dependencies": {
+    "com.migzro.recyclablescrollrect": {
+      "version": "https://github.com/Migzro/Recyclable-Scroll-Rect.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.ugui": "1.0.0"
+      },
+      "hash": "da28ef0ee65c7410ddf936f05a5aa7955601ecab"
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.9",
       "depth": 0,
