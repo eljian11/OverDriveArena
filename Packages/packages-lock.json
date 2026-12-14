@@ -202,6 +202,13 @@
       },
       "url": "https://packages.unity.com"
     },
+    "jp.hadashikick.vcontainer": {
+      "version": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "55a2dce9cb11e1a5985f86d7c5e65d71ebd56768"
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,
