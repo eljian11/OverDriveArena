@@ -1,20 +1,24 @@
 using Project.Scripts.Garage.Room.RoomItems;
 using UnityEngine;
+using VContainer;
 
 namespace Project.Scripts.Garage.Room
 {
     public sealed class RoomInteractionHandler : MonoBehaviour
     {
-        private RoomController RoomController => RoomController.Instance;
-        [SerializeField]private RoomItemHighlighter _hoveredHighlighter;
-        
-        private IInteractableRoomItem _hoveredInteractable;
-
         [SerializeField] private LayerMask _interactableLayer;
         [SerializeField] private float _maxRayDistance = 100f;
 
+        private IRoomController _roomController;
         private Camera _mainCamera;
         private RoomItemView _hoveredItem;
+        private RoomItemHighlighter _hoveredHighlighter;
+
+        [Inject]
+        public void Construct(IRoomController roomController)
+        {
+            this._roomController = roomController;
+        }
 
         private void Awake()
         {
@@ -23,8 +27,7 @@ namespace Project.Scripts.Garage.Room
 
         private void Update()
         {
-            // Do not highlight or interact while placing new furniture
-            if (this.RoomController != null && this.RoomController.IsPlacing)
+            if (this._roomController != null && this._roomController.IsPlacing)
             {
                 ClearHover();
                 return;
@@ -53,7 +56,10 @@ namespace Project.Scripts.Garage.Room
                         ClearHover();
                         this._hoveredItem = itemView;
                         this._hoveredHighlighter = itemView.GetComponent<RoomItemHighlighter>();
-                        this._hoveredHighlighter.SetHighlighted(true);
+                        if (this._hoveredHighlighter != null)
+                        {
+                            this._hoveredHighlighter.SetHighlighted(true);
+                        }
                     }
 
                     return;

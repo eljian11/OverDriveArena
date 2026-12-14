@@ -9,7 +9,8 @@ namespace Project.Scripts.Garage.Room.RoomItems
         private RoomItemData _currentRoomItemData;
         private int _rotationStep = 0;
         private GameObject _activeItem;
-
+        public int RotationStep => this._rotationStep;
+        
         public void Initialize(RoomItemData data)
         {
             this._currentRoomItemData = data;

@@ -1,5 +1,6 @@
-using System;
+using Project.Scripts.Garage.Room.Events;
 using UnityEngine;
+using VContainer;
 
 namespace Project.Scripts.Garage.Room.RoomItems.Functionalities
 {
@@ -10,27 +11,30 @@ namespace Project.Scripts.Garage.Room.RoomItems.Functionalities
         [SerializeField] private bool _isPassiveAutoRepair = false;
         [SerializeField] private float _passiveRepairPerSecond = 5f;
 
-        public static event Action<float> OnRepairRequested;
+        private RoomInteractionBus _bus;
 
-        public Transform InteractionTransform => this.transform.GetChild(0);
+        public Transform InteractionTransform => this.transform.childCount > 0 ? this.transform.GetChild(0) : this.transform;
         public string InteractionPrompt => this._prompt;
+
+        [Inject]
+        public void Construct(RoomInteractionBus bus)
+        {
+            this._bus = bus;
+        }
 
         private void Update()
         {
-            if (this._isPassiveAutoRepair)
+            if (this._isPassiveAutoRepair && this._bus != null)
             {
-                OnRepairRequested?.Invoke(this._passiveRepairPerSecond * Time.deltaTime);
+                this._bus.Publish(new RepairRequestedEvent(this._passiveRepairPerSecond * Time.deltaTime));
             }
         }
 
-        public bool CanInteract()
-        {
-            return this._isPassiveAutoRepair == false;
-        }
+        public bool CanInteract() => !this._isPassiveAutoRepair;
 
         public void Interact()
         {
-            OnRepairRequested?.Invoke(this._repairAmount);
+            this._bus?.Publish(new RepairRequestedEvent(this._repairAmount));
         }
     }
 }
