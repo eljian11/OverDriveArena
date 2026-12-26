@@ -1,54 +1,39 @@
-using System;
-using System.Collections;
+using R3;
 using UnityEngine;
 
-public class CurrencyManager : MonoBehaviour
+namespace Project.Scripts.Currency
 {
-    public static CurrencyManager Instance;
-
-    private int _currentCurrency;
-
-    public Action<int> OnCurrencyChanged;
-
-    private void Awake()
+    public sealed class CurrencyManager : MonoBehaviour
     {
-        Instance = this;
-    }
+        private readonly ReactiveProperty<int> _currentCurrency = new(0);
 
-    private void Start()
-    {
-        StartCoroutine(LoadCurrencyFromSaveFile());
-    }
+        public ReadOnlyReactiveProperty<int> CurrentCurrency => this._currentCurrency;
 
-    private IEnumerator LoadCurrencyFromSaveFile()
-    {
-        yield return new WaitForEndOfFrame();
+        public void AddCurrency(int amount)
+        {
+            this._currentCurrency.Value += amount;
+            SaveCurrency();
+        }
 
-        LoadCurrency();
-        this.OnCurrencyChanged?.Invoke(this._currentCurrency);
-    }
+        public void DeductCurrency(int amount)
+        {
+            this._currentCurrency.Value -= amount;
+            SaveCurrency();
+        }
 
-    public void AddCurrency(int amount)
-    {
-        this._currentCurrency += amount;
-        SaveCurrency();
-        this.OnCurrencyChanged?.Invoke(this._currentCurrency);
-    }
+        private void SaveCurrency()
+        {
+            PlayerPrefs.SetInt("Currency", this._currentCurrency.Value);
+        }
 
-    public void DeductCurrency(int amount)
-    {
-        this._currentCurrency -= amount;
-        SaveCurrency();
-        this.OnCurrencyChanged?.Invoke(this._currentCurrency);
-    }
+        private void LoadCurrency()
+        {
+            this._currentCurrency.Value = PlayerPrefs.GetInt("Currency", 0);
+        }
 
-    private void SaveCurrency()
-    {
-        PlayerPrefs.SetInt("Currency", this._currentCurrency);
-    }
-
-    private void LoadCurrency()
-    {
-        this._currentCurrency = PlayerPrefs.GetInt("Currency", 0);
+        private void OnDestroy()
+        {
+            this._currentCurrency.Dispose();
+        }
     }
 }

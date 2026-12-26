@@ -1,22 +1,32 @@
+using R3;
 using UnityEngine;
+using VContainer;
 
-public class CurrencyUIController : MonoBehaviour
+namespace Project.Scripts.Currency
 {
-    [SerializeField] private TextMesh _currencyText;
-
-    private void Start()
+    public sealed class CurrencyUIController : MonoBehaviour
     {
-        CurrencyManager.Instance.OnCurrencyChanged += UpdateCurrencyText;
-    }
+        [SerializeField] private TextMesh _currencyText;
 
-    private void OnDisable()
-    {
-        // just dereg from the event
-        CurrencyManager.Instance.OnCurrencyChanged -= UpdateCurrencyText;
-    }
+        private readonly CompositeDisposable _disposables = new();
+        private CurrencyManager _currencyManager;
 
-    private void UpdateCurrencyText(int currency)
-    {
-        this._currencyText.text = currency.ToString();
+        [Inject]
+        public void Construct(CurrencyManager currencyManager)
+        {
+            this._currencyManager = currencyManager;
+        }
+
+        private void Start()
+        {
+            this._currencyManager.CurrentCurrency
+                .Subscribe(value => this._currencyText.text = value.ToString())
+                .AddTo(this._disposables);
+        }
+
+        private void OnDestroy()
+        {
+            this._disposables.Dispose();
+        }
     }
 }

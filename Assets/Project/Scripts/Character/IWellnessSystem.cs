@@ -1,3 +1,5 @@
+using Project.Scripts.Character;
+
 public interface IWellnessSystem
 {
     WellnessState WellnessState { get; }
