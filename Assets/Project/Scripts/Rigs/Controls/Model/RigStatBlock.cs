@@ -15,19 +15,16 @@ namespace Project.Scripts.Rigs.Controls.Model
     [Serializable]
     public struct RigStatBlock
     {
-        [Header("Mobility")]
-        public float maxSpeed;
+        [Header("Mobility")] public float maxSpeed;
         public float acceleration;
         public float handling;
         public float driftGrip;
 
-        [Header("Survivability")]
-        public float maxHealth;
+        [Header("Survivability")] public float maxHealth;
         public float armor;
         public float mass;
 
-        [Header("Offense & Utility")]
-        public float damageMultiplier;
+        [Header("Offense & Utility")] public float damageMultiplier;
         public float fireRateMultiplier;
         public float pickupRadius;
 

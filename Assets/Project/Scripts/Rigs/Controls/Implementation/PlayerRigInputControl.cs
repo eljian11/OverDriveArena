@@ -10,12 +10,13 @@ using Project.Scripts.Rigs.Controls.Interface;
 using Project.Scripts.Rigs.Controls.Model;
 using UnityEngine;
 
-namespace Project.Scripts.Rigs.Controls.Impelentation
+namespace Project.Scripts.Rigs.Controls.Implementation
 {
     public sealed class PlayerRigInputControl : MonoBehaviour, IRigControlSource
     {
-        [Header("Debug / Editor Keys")]
-        [SerializeField] private KeyCode _driftKey = KeyCode.LeftShift;
+        [Header("Debug / Editor Keys")] [SerializeField]
+        private KeyCode _driftKey = KeyCode.LeftShift;
+
         [SerializeField] private KeyCode _ultimateKey = KeyCode.Space;
 
         private Vector2 _externalMoveInput;
